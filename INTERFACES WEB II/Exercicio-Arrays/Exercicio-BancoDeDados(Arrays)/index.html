@@ -37,21 +37,21 @@
             let nome = document.getElementById("nome1").value;
             let curso = document.getElementById("curso1").value;
             let idade = Number(document.getElementById("idade1").value);
-            if(nome <= 0 || curso <= 0 || idade <=0){
+            if (nome <= 0 || curso <= 0 || idade <= 0) {
                 document.getElementById("exibir1").innerHTML = "Um valor está vazio!";
-            }else{
-            nomes.push(nome);
-            idades.push(idade);
-            cursos.push(curso);
+            } else {
+                nomes.push(nome);
+                idades.push(idade);
+                cursos.push(curso);
 
-            console.log(nomes);
-            console.log(idades);
-            console.log(cursos);
+                console.log(nomes);
+                console.log(idades);
+                console.log(cursos);
 
-            document.getElementById("nome1").value = "";
-            document.getElementById("curso1").value = "";
-            document.getElementById("idade1").value = "";
-            document.getElementById('exibir1'); innerHTML = "Um valor está vazio"
+                document.getElementById("nome1").value = "";
+                document.getElementById("curso1").value = "";
+                document.getElementById("idade1").value = "";
+                document.getElementById('exibir1'); innerHTML = "Um valor está vazio"
             }
         }
 
@@ -98,16 +98,16 @@
             let posicao = nomes.indexOf(nomeBusca);
             if (posicao === -1)
                 document.getElementById("exibir1").innerHTML = "Impossivel excluir aluno inexistente";
-            else{
-            //Apagando
-            // Remove somente o aluno encontrado e os dados correspondentes.
-            nomes.splice(posicao, 1);
-            cursos.splice(posicao, 1);
-            idades.splice(posicao, 1);
+            else {
+                //Apagando
+                // Remove somente o aluno encontrado e os dados correspondentes.
+                nomes.splice(posicao, 1);
+                cursos.splice(posicao, 1);
+                idades.splice(posicao, 1);
 
-            //Mostrando
-            document.getElementById('exibir1')
-                .innerHTML = "A lista agora é: " + nomes + "<br/>";
+                //Mostrando
+                document.getElementById('exibir1')
+                    .innerHTML = "A lista agora é: " + nomes + "<br/>";
             }
         }
     </script>
