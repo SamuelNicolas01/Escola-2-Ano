@@ -1,7 +1,10 @@
+
 <?php
 
+require 'conexao.php';
+
 function sanitizar(string $valor){
-    return htmlspecialchars(strip_tags(trim($valor)), ENT_QUOTES, 'UTF-8');
+    return trim($valor);
 }
 
 function validaCPF($cpf) {
@@ -94,6 +97,7 @@ function mascaraRG($rg) {
     return $rg;
 }
 
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.html');
     exit;
@@ -101,33 +105,47 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $nome    = sanitizar($_POST["fnome"] ?? "");
 $end     = sanitizar($_POST["fend"] ?? "");
-$tel     = sanitizar($_POST["ftel"] ?? "");
-$rg      = sanitizar($_POST["frg"] ?? "");
-$cpf     = sanitizar($_POST["fcpf"] ?? "");
-$dt_nasc = sanitizar($_POST["fdt_nasc"] ?? "");
+$tel     = preg_replace('/\D/', '', $_POST["ftel"] ?? "");
+$rg      = preg_replace('/\D/', '', $_POST["frg"] ?? "");
+$cpf     = preg_replace('/\D/', '', $_POST["fcpf"] ?? "");
+$dt_nasc = $_POST["fdt_nasc"] ?? "";
+$dt_hora = str_replace("T", " ", $_POST["fdt_hora"] ?? "");
 
-// Valida o CPF antes de prosseguir
+// Validar CPF
 if (!validaCPF($cpf)) {
-    die("CPF inválido. <a href='index.html'>Voltar</a>");
+    die("CPF inválido.");
 }
 
-$dt_nasc = date("d/m/Y", strtotime($dt_nasc));
-
-// Coloca nome e endereço em maiúsculo
+// Maiúsculas
 $nome = mb_strtoupper($nome);
 $end  = mb_strtoupper($end);
 
-echo "Nome $nome <br>";
-echo "Endereço $end <br>";
-echo"Telefone $tel<br>";
-echo"RG $rg<br>";
-echo"CPF $cpf<br>";
-echo"Data $dt_nasc<br>";
+// Inserir no banco
+$sql = "INSERT INTO Visitante
+(nome, endereco, telefone, rg, cpf, dt_nasc, dt_hora)
+VALUES
+(:nome, :endereco, :telefone, :rg, :cpf, :dt_nasc, :dt_hora)";
 
-// Aplica as máscaras
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    ':nome' => $nome,
+    ':endereco' => $end,
+    ':telefone' => $tel,
+    ':rg' => $rg,
+    ':cpf' => $cpf,
+    ':dt_nasc' => $dt_nasc,
+    ':dt_hora' => $dt_hora
+]);
+
+// Aplicar máscaras somente para exibição
 $cpf = mascaraCPF($cpf);
 $tel = mascaraTelefone($tel);
 $rg  = mascaraRG($rg);
+
+$dt_nasc = date('d/m/Y', strtotime($dt_nasc));
+$dt_hora = date('d/m/Y H:i:s', strtotime($dt_hora));
+
 ?>
 
 <!DOCTYPE html>
@@ -142,7 +160,7 @@ $rg  = mascaraRG($rg);
         <h1>Cadastro Realizado com Sucesso!</h1>
         <p>Confira os dados recebidos:</p>
 
-        <table border="1" callpadding="6" callspacing="0">
+        <table border="1" cellpadding="6" cellspacing="0">
 
             <tr>
                 <th>Campo</th>
@@ -157,6 +175,11 @@ $rg  = mascaraRG($rg);
             <tr>
                 <td>Endereço</td>
                 <td> <?= htmlspecialchars($end, ENT_QUOTES, 'UTF-8') ?></td>
+            </tr>
+
+            <tr>
+                <td>Data e Hora</td>
+                <td> <?= htmlspecialchars($dt_hora, ENT_QUOTES, 'UTF-8') ?></td>
             </tr>
 
             <tr>
@@ -185,6 +208,7 @@ $rg  = mascaraRG($rg);
 
         <a href="index.html">
             <- Novo Cadastro
+        </a>
 
-        </body>
-    </html>
+    </body>
+</html>

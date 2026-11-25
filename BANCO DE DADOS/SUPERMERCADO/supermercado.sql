@@ -172,6 +172,8 @@ nome do cliente, nº da venda, nome do produto, quantidade,
 preço unitário, total por produto e total da venda ordenando 
 
 o resultado pelo nº da venda*/
+
+select * from
  
 /* 7 - Quem comprou quais produtos da Nestle? */
  
