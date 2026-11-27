@@ -1,0 +1,37 @@
+body{
+	background: black;
+	color: white;
+	font-family: verdana,arial;
+}
+
+#opcoes{
+	float: right;
+	background: darkgrey ;
+	font-size: 25px;
+	padding: 5px;
+}
+
+form{
+	background: darkgrey;	
+	width: 190px;
+	margin: 0 auto;
+	padding: 7px;
+	font-size: 25px;
+}
+
+h1{
+	text-align: center;
+}
+
+input{
+	padding: 5px;
+	margin: 5px;
+}
+
+button{
+	background: black;
+	color: darkgrey;
+	font-weight: bolder;
+	padding: 5px;
+	font-size: 25px;
+}

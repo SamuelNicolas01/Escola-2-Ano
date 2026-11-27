@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CADASTRO MÃE</title>
+	<link rel="stylesheet" type="text/css" href="estilo.css">
+	
+</head>
+<body>
+	<h1>&#129328; CADASTRO MÃE</h1>
+	<div>
+		<form action="cad_mae.php" method="POST" id="formulario">
+			<label>Nome</label><br/>
+			<input type="text" name="txtNome" id="txtNome" required><br/>
+			<label>Idade</label><br/>
+			<input type="number" name="txtIdade" id="txtIdade" min="18" max="99" required><br/>
+			<label>E-mail</label><br/>
+			<input type="email" name="txtEmail" id="txtEmail"><br/>
+			<input type="submit" name="btnCadastrar" id="btnCadastrar" value="Cadastrar" class="botao"><br/>
+			<a href="index.html">VOLTAR</a>
+		</form>
+
+		<button type="button" name="btnCoresIguais" id="btnCoresIguais" class="botao">Cores Iguais</button><br/>
+
+		<button type="button" name="btnCoresDiferentes" id="btnCoresDiferentes" class="botao">Cores Diferentes</button><br/>
+		<script src="script.js"></script>
+	</div>
+</body>
+</html>

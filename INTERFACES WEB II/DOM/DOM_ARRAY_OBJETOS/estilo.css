@@ -1,0 +1,44 @@
+*{
+	margin: 0px;
+}
+
+body{
+	font-family: verdana, arial;
+	color: #8B4513;
+	background-color: #D2B48C;
+}
+
+div{
+	background-color: #F5DEB3;
+	padding: 10px;
+	width: 80%;
+	margin: 0 auto;
+	border-radius: 5px;
+}
+
+/*form{
+	border: dotted 1px;
+	border-color:#8B4513;
+	width: 20%;
+	margin: 0 auto;
+}*/
+
+input{
+	border-radius: 5px;
+}
+
+a{
+	color: #8B4513;
+	text-decoration: none;
+}
+
+a:hover{
+	text-decoration: underline;
+	font-weight: bolder;
+}
+
+.botao{
+	color: #D2B48C;
+	background-color: #8B4513;
+	margin: 10px;
+}
